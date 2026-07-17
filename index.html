@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Garuda News Network (GNN) - Presentasi Portal Berita Modern</title>
+    <!-- Tailwind CSS untuk Desain Responsif & Cepat -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              brandMerah: "#E53E3E",
+              brandBiruMuda: "#3182CE",
+              brandGelap: "#1A202C",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* Custom scrollbar halus */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+      }
+      .dark ::-webkit-scrollbar-track {
+        background: #1a202c;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #4a5568;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-50 text-gray-900 transition-colors duration-200 dark:bg-slate-900 dark:text-gray-100"
+  >
+    <!-- TOP BAR (Breaking News, Market & Fitur) -->
+    <div
+      class="bg-brandGelap text-white text-xs py-2 px-4 border-b border-gray-800"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2"
+      >
+        <div class="flex items-center gap-2 w-full md:w-auto">
+          <span
+            class="bg-brandMerah text-white px-2 py-0.5 rounded font-bold uppercase animate-pulse"
+            >Breaking News</span
+          >
+          <marquee class="text-gray-300 cursor-pointer" scrollamount="4">
+            [KEAMANAN] TNI AL Gagalkan Penyelundupan Narkoba Skala Besar di
+            Selat Malaka &bull; [AI TECH] OpenAI Meluncurkan Model Penalaran AI
+            Terbaru Berbahasa Indonesia &bull; [UMKM] Kemenkop UKM Targetkan 10
+            Juta Produk Go Global Akhir Tahun Ini
+          </marquee>
+        </div>
+        <!-- Widgets Mini (Saham, Crypto, Cuaca, Kurs) -->
+        <div
+          class="flex items-center gap-4 text-[11px] text-gray-300 divide-x divide-gray-700"
+        >
+          <span class="pl-2"
+            ><i class="fa-solid fa-chart-line text-green-400 mr-1"></i> IHSG:
+            7,245.30 (+0.45%)</span
+          >
+          <span class="pl-2"
+            ><i class="fa-brands fa-bitcoin text-yellow-500 mr-1"></i> BTC:
+            $96,420 (-1.2%)</span
+          >
+          <span class="pl-2"
+            ><i class="fa-solid fa-cloud-sun text-brandBiruMuda mr-1"></i>
+            Jakarta: 31°C</span
+          >
+          <span class="pl-2"
+            ><i class="fa-solid fa-money-bill-transfer text-blue-400 mr-1"></i>
+            USD/IDR: 15.820</span
+          >
+          <!-- Dark Mode Toggle -->
+          <button
+            onclick="toggleDarkMode()"
+            class="pl-3 text-white hover:text-brandBiruMuda focus:outline-none"
+          >
+            <i id="theme-icon" class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPONSOR BANNER ATAS -->
+    <div
+      class="bg-gray-100 dark:bg-slate-800 py-2 border-b border-gray-200 dark:border-gray-700 text-center text-xs text-gray-500"
+    >
+      <span class="block text-[10px] uppercase tracking-wider mb-1"
+        >Iklan Banner Atas (Sponsor Utama)</span
+      >
+      <div
+        class="mx-auto max-w-4xl bg-gradient-to-r from-red-600 via-white to-blue-500 text-slate-900 py-3 px-6 rounded font-semibold flex justify-between items-center shadow-inner"
+      >
+        <span>🚀 ELEVATE YOUR BUSINESS WITH GNN ADS</span>
+        <button
+          class="bg-brandGelap text-white px-3 py-1 rounded text-[11px] hover:bg-opacity-90"
+        >
+          Pasang Iklan
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN HEADER & LOGO -->
+    <header
+      class="bg-white dark:bg-slate-950 shadow-sm py-4 px-4 transition-colors"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4"
+      >
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div
+            class="relative w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg"
+          >
+            <!-- Siluet Garuda Sederhana -->
+            <img
+              src="assets\images\logo.png"
+              alt="Garuda News Network"
+              class="h-16 w-auto"
+            />
+            <span
+              class="absolute -bottom-1 -right-1 bg-brandBiruMuda text-[9px] px-1 rounded-full border border-white"
+              >GNN</span
+            >
+          </div>
+          <div>
+            <h1 class="text-2xl font-black tracking-tight flex items-center">
+              <span class="text-brandMerah">GARUDA</span>
+              <span class="text-brandBiruMuda ml-1">NEWS</span>
+              <span class="text-gray-800 dark:text-white ml-1">NETWORK</span>
+            </h1>
+            <p
+              class="text-[10px] tracking-widest text-gray-400 uppercase font-bold"
+            >
+              Kredibel • Dinamis • Terintegrasi AI
+            </p>
+          </div>
+        </div>
+
+        <!-- Search & User Actions -->
+        <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+          <div class="relative w-full md:w-64">
+            <input
+              type="text"
+              placeholder="Cari berita hangat..."
+              class="w-full pl-9 pr-4 py-1.5 text-xs bg-gray-100 dark:bg-slate-800 border border-transparent rounded-full focus:outline-none focus:border-brandBiruMuda"
+            />
+            <i
+              class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400 text-xs"
+            ></i>
+          </div>
+          <!-- Role Selector (Untuk Keperluan Demo Presentasi) -->
+          <div class="flex gap-1 bg-gray-100 dark:bg-slate-800 p-1 rounded-lg">
+            <button
+              onclick="switchRole('pengunjung')"
+              id="btn-pengunjung"
+              class="px-2.5 py-1 text-[11px] font-semibold rounded bg-white dark:bg-slate-700 shadow-sm transition-all"
+            >
+              Visitor
+            </button>
+            <button
+              onclick="switchRole('wartawan')"
+              id="btn-wartawan"
+              class="px-2.5 py-1 text-[11px] font-semibold rounded text-gray-500 hover:text-gray-800 dark:hover:text-white transition-all"
+            >
+              Journalist
+            </button>
+            <button
+              onclick="switchRole('editor')"
+              id="btn-editor"
+              class="px-2.5 py-1 text-[11px] font-semibold rounded text-gray-500 hover:text-gray-800 dark:hover:text-white transition-all"
+            >
+              Editor
+            </button>
+            <button
+              onclick="switchRole('admin')"
+              id="btn-admin"
+              class="px-2.5 py-1 text-[11px] font-semibold rounded text-gray-500 hover:text-gray-800 dark:hover:text-white transition-all"
+            >
+              Admin/AI
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HORIZONTAL DYNAMIC MENU BAR (Super Lengkap) -->
+    <nav
+      class="bg-slate-900 text-white text-xs border-y border-gray-800 sticky top-0 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto flex items-center overflow-x-auto whitespace-nowrap scrollbar-none px-4"
+      >
+        <a
+          href="#"
+          class="py-3 px-4 font-bold border-b-2 border-brandMerah bg-slate-950 text-brandMerah"
+          ><i class="fa-solid fa-house mr-1"></i> Beranda</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Berita Indonesia</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Berita Dunia</a
+        >
+        <a
+          href="#"
+          class="py-3 px-3 hover:text-brandBiruMuda transition-colors font-semibold text-yellow-400"
+          ><i class="fa-solid fa-robot mr-1"></i> Teknologi AI</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Smartphone</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Komputer</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Ekonomi & Bisnis</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >UMKM</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Saham</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Crypto</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Otomotif</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Olahraga</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >E-Sport</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Hukum</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Keamanan</a
+        >
+        <a
+          href="#"
+          class="py-3 px-3 text-red-400 font-bold hover:text-red-300 transition-colors"
+          onclick="openStreetJournalistModal()"
+          ><i class="fa-solid fa-bullhorn mr-1 animate-bounce"></i> Street
+          Journalist</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Hobi</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Fashion</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Kesehatan</a
+        >
+        <a
+          href="#"
+          class="py-3 px-3 hover:text-brandBiruMuda transition-colors text-red-500 font-bold"
+          ><i class="fa-solid fa-circle text-[8px] animate-ping mr-1"></i> Live
+          TV</a
+        >
+        <a href="#" class="py-3 px-3 hover:text-brandBiruMuda transition-colors"
+          >Podcast</a
+        >
+      </div>
+    </nav>
+
+    <!-- CORE INTERACTION PANEL (BERUBAH BERDASARKAN ROLE DI DEMO) -->
+    <div class="max-w-7xl mx-auto px-4 mt-4" id="role-panel">
+      <!-- Default: Pengunjung (Kosong/Minimalist Alert) -->
+      <div
+        id="panel-pengunjung"
+        class="bg-blue-50 dark:bg-slate-800 dark:border-slate-700 border-l-4 border-brandBiruMuda p-3 rounded-r shadow-sm flex justify-between items-center text-xs"
+      >
+        <span class="font-medium text-slate-700 dark:text-gray-300">
+          <i class="fa-solid fa-info-circle text-brandBiruMuda mr-1"></i>
+          Mode demo aktif sebagai <strong>Pengunjung Umum</strong>. Silakan
+          jelajahi fitur web atau beralih peran di pojok kanan atas untuk
+          melihat panel backend/AI.
+        </span>
+        <div class="flex gap-2">
+          <button
+            class="bg-brandBiruMuda text-white px-3 py-1 rounded hover:bg-opacity-90 font-semibold"
+            onclick="alert('Demo Login Pengunjung Berhasil!')"
+          >
+            Login Pengunjung
+          </button>
+          <button
+            class="bg-gray-200 dark:bg-slate-700 text-gray-800 dark:text-white px-3 py-1 rounded hover:bg-opacity-90 font-semibold"
+            onclick="alert('Pendaftaran Berhasil!')"
+          >
+            Registrasi
+          </button>
+        </div>
+      </div>
+
+      <!-- Role: Wartawan -->
+      <div
+        id="panel-wartawan"
+        class="hidden bg-emerald-50 dark:bg-emerald-950 dark:text-emerald-100 p-4 rounded-lg border border-emerald-200 dark:border-emerald-800 text-xs shadow-sm"
+      >
+        <div
+          class="flex justify-between items-center border-b border-emerald-100 dark:border-emerald-900 pb-2 mb-3"
+        >
+          <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-sm">
+            <i class="fa-solid fa-pen-nib mr-1"></i> Dashboard Wartawan GNN
+          </h4>
+          <span
+            class="bg-emerald-200 dark:bg-emerald-800 text-emerald-800 dark:text-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold"
+            >AKUN TERVERIFIKASI</span
+          >
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="md:col-span-3 space-y-3">
+            <input
+              type="text"
+              placeholder="Judul Berita Baru Anda..."
+              class="w-full p-2 border rounded bg-white dark:bg-slate-800 dark:border-slate-700 text-xs"
+            />
+            <textarea
+              placeholder="Tulis draf berita Anda di sini..."
+              rows="3"
+              class="w-full p-2 border rounded bg-white dark:bg-slate-800 dark:border-slate-700 text-xs"
+            ></textarea>
+            <div class="flex gap-2">
+              <button
+                class="bg-slate-200 dark:bg-slate-700 px-3 py-1.5 rounded hover:bg-slate-300 text-gray-800 dark:text-white font-medium"
+              >
+                <i class="fa-solid fa-image mr-1"></i> Upload Foto
+              </button>
+              <button
+                class="bg-slate-200 dark:bg-slate-700 px-3 py-1.5 rounded hover:bg-slate-300 text-gray-800 dark:text-white font-medium"
+              >
+                <i class="fa-solid fa-video mr-1"></i> Upload Video
+              </button>
+              <button
+                onclick="simulasiDraftAI()"
+                class="bg-purple-600 text-white px-3 py-1.5 rounded hover:bg-purple-700 font-bold"
+              >
+                <i class="fa-solid fa-sparkles mr-1"></i> Sempurnakan Draf
+                dengan AI
+              </button>
+            </div>
+          </div>
+          <div
+            class="bg-white dark:bg-slate-900 p-3 rounded shadow-sm space-y-2 border dark:border-slate-800"
+          >
+            <h5 class="font-bold text-gray-700 dark:text-gray-300">
+              Riwayat Berita Draf Anda
+            </h5>
+            <ul
+              class="space-y-1.5 text-[11px] text-gray-600 dark:text-gray-400"
+            >
+              <li class="flex justify-between items-center">
+                <span>📝 Tren AI Indonesia</span>
+                <span class="text-yellow-600 dark:text-yellow-400"
+                  >Pending</span
+                >
+              </li>
+              <li class="flex justify-between items-center">
+                <span>📝 Event Esports Jkt</span>
+                <span class="text-green-600">Diterbitkan</span>
+              </li>
+              <li class="flex justify-between items-center">
+                <span>📝 Razia Knalpot Brong</span>
+                <span class="text-green-600">Diterbitkan</span>
+              </li>
+            </ul>
+            <button
+              class="w-full bg-brandMerah text-white py-1.5 rounded font-bold hover:bg-opacity-90"
+            >
+              Kirim ke Editor
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role: Editor -->
+      <div
+        id="panel-editor"
+        class="hidden bg-amber-50 dark:bg-amber-950 dark:text-amber-100 p-4 rounded-lg border border-amber-200 dark:border-amber-800 text-xs shadow-sm"
+      >
+        <div
+          class="flex justify-between items-center border-b border-amber-100 dark:border-amber-900 pb-2 mb-3"
+        >
+          <h4 class="font-bold text-amber-800 dark:text-amber-300 text-sm">
+            <i class="fa-solid fa-shield-halved mr-1"></i> Meja Editor Utama
+          </h4>
+          <span
+            class="bg-amber-200 dark:bg-amber-800 text-amber-800 dark:text-amber-200 px-2 py-0.5 rounded text-[10px] font-bold"
+            >EDITOR CHIEF ON DUTY</span
+          >
+        </div>
+        <div class="space-y-3">
+          <p class="font-semibold text-gray-700 dark:text-gray-300">
+            Antrean Naskah Masuk (Butuh Review):
+          </p>
+          <div
+            class="bg-white dark:bg-slate-900 p-3 rounded border dark:border-slate-800 flex justify-between items-center"
+          >
+            <div>
+              <span
+                class="bg-brandBiruMuda text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase mr-2"
+                >Teknologi AI</span
+              >
+              <strong class="text-gray-800 dark:text-white"
+                >"Tren Adaptasi AI dalam Proses Bisnis UMKM di Jawa
+                Barat"</strong
+              >
+              <span class="text-gray-400 ml-2"
+                >oleh: Budi Santoso (Reporter)</span
+              >
+            </div>
+            <div class="flex gap-1.5">
+              <button
+                onclick="aiFactCheck()"
+                class="bg-purple-600 text-white px-2.5 py-1 rounded hover:bg-purple-700 font-bold"
+              >
+                <i class="fa-solid fa-circle-check mr-1"></i> AI Fact Check
+              </button>
+              <button
+                class="bg-green-600 text-white px-2.5 py-1 rounded hover:bg-green-700 font-bold"
+                onclick="alert('Berita Diterbitkan!')"
+              >
+                Terbitkan
+              </button>
+              <button
+                class="bg-blue-600 text-white px-2.5 py-1 rounded hover:bg-blue-700 font-bold"
+                onclick="alert('Publikasi dijadwalkan besok pukul 08:00 WIB')"
+              >
+                Jadwalkan
+              </button>
+              <button
+                class="bg-red-600 text-white px-2.5 py-1 rounded hover:bg-red-700 font-bold"
+                onclick="alert('Berita ditolak dengan catatan perbaikan.')"
+              >
+                Tolak
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role: Admin / AI Core -->
+      <div
+        id="panel-admin"
+        class="hidden bg-slate-100 dark:bg-slate-900 p-4 rounded-lg border border-gray-300 dark:border-slate-700 text-xs shadow-sm"
+      >
+        <div
+          class="flex justify-between items-center border-b pb-2 mb-3 dark:border-slate-800"
+        >
+          <h4 class="font-bold text-purple-700 dark:text-purple-400 text-sm">
+            <i class="fa-solid fa-network-wired mr-1"></i> GNN AI & Management
+            Control
+          </h4>
+          <span
+            class="bg-purple-200 dark:bg-purple-800 text-purple-800 dark:text-purple-200 px-2 py-0.5 rounded text-[10px] font-bold"
+            >INTEGRATED CORE AI</span
+          >
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <!-- Analitik Backend -->
+          <div
+            class="bg-white dark:bg-slate-950 p-3 rounded shadow-sm border dark:border-slate-800 space-y-2"
+          >
+            <h5 class="font-bold text-gray-700 dark:text-gray-300">
+              <i class="fa-solid fa-chart-pie text-brandBiruMuda mr-1"></i>
+              Statistik Pengunjung
+            </h5>
+            <div class="space-y-1">
+              <p class="flex justify-between">
+                <span>Pengunjung Hari Ini:</span>
+                <strong class="text-brandBiruMuda">142,503</strong>
+              </p>
+              <p class="flex justify-between">
+                <span>Rata-Rata Membaca:</span>
+                <strong>3 Menit 14 Detik</strong>
+              </p>
+              <p class="flex justify-between">
+                <span>Paling Populer:</span>
+                <span
+                  class="bg-red-100 dark:bg-red-900 text-brandMerah px-1.5 rounded text-[9px] font-bold"
+                  >HUKUM</span
+                >
+              </p>
+            </div>
+          </div>
+          <!-- AI Engine Console -->
+          <div
+            class="md:col-span-3 bg-white dark:bg-slate-950 p-3 rounded shadow-sm border dark:border-slate-800 space-y-3"
+          >
+            <h5 class="font-bold text-purple-700 dark:text-purple-400">
+              <i class="fa-solid fa-robot mr-1"></i> Konsol AI Garuda
+              Terintegrasi
+            </h5>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+              <button
+                onclick="runAIService('Ringkasan Berita')"
+                class="bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-900 p-2 rounded text-left hover:shadow transition-all"
+              >
+                <i
+                  class="fa-solid fa-compress-alt text-purple-600 block mb-1 text-base"
+                ></i>
+                <strong>AI Summary</strong>
+                <span class="block text-[10px] text-gray-400"
+                  >Ringkas berita otomatis</span
+                >
+              </button>
+              <button
+                onclick="runAIService('Rewrite Anti-Plagiarisme')"
+                class="bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-900 p-2 rounded text-left hover:shadow transition-all"
+              >
+                <i
+                  class="fa-solid fa-arrows-spin text-purple-600 block mb-1 text-base"
+                ></i>
+                <strong>AI Rewrite</strong>
+                <span class="block text-[10px] text-gray-400"
+                  >Gaya penulisan alternatif</span
+                >
+              </button>
+              <button
+                onclick="runAIService('Analisis SEO & Tag')"
+                class="bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-900 p-2 rounded text-left hover:shadow transition-all"
+              >
+                <i
+                  class="fa-solid fa-tags text-purple-600 block mb-1 text-base"
+                ></i>
+                <strong>AI SEO</strong>
+                <span class="block text-[10px] text-gray-400"
+                  >Optimasi kata kunci</span
+                >
+              </button>
+              <button
+                onclick="runAIService('Voice News Maker')"
+                class="bg-purple-50 dark:bg-purple-950 border border-purple-200 dark:border-purple-900 p-2 rounded text-left hover:shadow transition-all"
+              >
+                <i
+                  class="fa-solid fa-microphone-lines text-purple-600 block mb-1 text-base"
+                ></i>
+                <strong>AI Voice News</strong>
+                <span class="block text-[10px] text-gray-400"
+                  >Teks jadi audio berita</span
+                >
+              </button>
+            </div>
+            <div
+              class="p-2 bg-gray-50 dark:bg-slate-900 rounded border text-[11px] text-gray-500 font-mono"
+              id="ai-log"
+            >
+              Menunggu perintah dari Operator Presentasi...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN BODY LAYOUT (Portal Berita Dinamis) -->
+    <main
+      class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-4 gap-6"
+    >
+      <!-- KOLOM 1, 2, & 3: KONTEN UTAMA & FEED BERITA -->
+      <div class="lg:col-span-3 space-y-8">
+        <!-- SECTION 1: HERO & GRID UTAMA (Headlines) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Headline Utama (Hero - Kiri Besar) -->
+          <div
+            class="md:col-span-2 relative group overflow-hidden rounded-lg shadow-md bg-slate-950 h-96"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&q=80&w=1000"
+              alt="Headline News"
+              class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black opacity-80"
+            ></div>
+            <div class="absolute top-4 left-4 flex gap-1.5">
+              <span
+                class="bg-brandMerah text-white px-2.5 py-1 rounded text-xs font-bold uppercase"
+                >KEAMANAN</span
+              >
+              <span
+                class="bg-brandBiruMuda text-white px-2.5 py-1 rounded text-xs font-bold uppercase"
+                ><i class="fa-solid fa-robot mr-1"></i> AI Terintegrasi</span
+              >
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 text-white">
+              <div class="flex items-center gap-2 mb-2">
+                <span
+                  class="text-xs text-brandBiruMuda font-semibold flex items-center gap-1"
+                  ><i class="fa-solid fa-clock"></i> 5 Menit Lalu</span
+                >
+                <span class="text-xs text-gray-300">Oleh: Humas Mabes TNI</span>
+              </div>
+              <h2
+                class="text-xl md:text-2xl font-black mb-2 hover:text-red-400 cursor-pointer transition-colors leading-tight"
+              >
+                Pemerintah Integrasikan Pendeteksi AI di Perbatasan Negara Guna
+                Perkuat Keamanan Siber Teritorial
+              </h2>
+              <p class="text-xs text-gray-300 line-clamp-2">
+                Menteri Pertahanan bersama Kepala Badan Siber dan Sandi Negara
+                (BSSN) sepakat mengadopsi teknologi AI dari GNN Core untuk
+                menapis potensi serangan manipulasi informasi dan perang siber
+                di wilayah terluar RI.
+              </p>
+            </div>
+          </div>
+
+          <!-- Headline Tambahan Stacked (Sisi Kanan) -->
+          <div class="space-y-4 flex flex-col justify-between">
+            <!-- Berita Ekonomi -->
+            <div
+              class="bg-white dark:bg-slate-950 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-slate-800 flex flex-col justify-between h-[180px]"
+            >
+              <div>
+                <span
+                  class="text-brandBiruMuda text-[10px] font-bold uppercase block mb-1"
+                  >UMKM & Saham</span
+                >
+                <h3
+                  class="font-bold text-xs hover:text-brandMerah cursor-pointer line-clamp-3"
+                >
+                  Aksi Korporasi: Emiten Teknologi Beri Hibah Dana dan Integrasi
+                  AI Digital Gratis Bagi 25.000 UMKM Lokal
+                </h3>
+              </div>
+              <div
+                class="flex items-center justify-between mt-2 text-[10px] text-gray-400"
+              >
+                <span>Oleh: Redaksi Bisnis</span>
+                <span>Hari Ini</span>
+              </div>
+            </div>
+            <!-- Berita Crypto -->
+            <div
+              class="bg-white dark:bg-slate-950 p-4 rounded-lg shadow-sm border border-gray-100 dark:border-slate-800 flex flex-col justify-between h-[180px]"
+            >
+              <div>
+                <span
+                  class="text-purple-600 dark:text-purple-400 text-[10px] font-bold uppercase block mb-1"
+                  >Dunia Crypto</span
+                >
+                <h3
+                  class="font-bold text-xs hover:text-brandMerah cursor-pointer line-clamp-3"
+                >
+                  Regulator Keuangan Global Sahkan Aturan Transaksi Aset
+                  Digital, Harga Bitcoin Menguat di Atas Hambatan Psikologis
+                </h3>
+              </div>
+              <div
+                class="flex items-center justify-between mt-2 text-[10px] text-gray-400"
+              >
+                <span>Oleh: FinTech GNN</span>
+                <span>Hari Ini</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: GRID BERITA TERBARU (Multi-Kategori) -->
+        <section class="space-y-4">
+          <div
+            class="border-b-2 border-brandGelap dark:border-gray-700 pb-2 flex justify-between items-center"
+          >
+            <h3
+              class="font-black text-sm uppercase tracking-wider text-brandGelap dark:text-white flex items-center"
+            >
+              <span class="bg-brandMerah w-3 h-5 mr-2 inline-block"></span
+              >Pilihan Editor & Berita Terhangat
+            </h3>
+            <a
+              href="#"
+              class="text-xs text-brandBiruMuda font-bold hover:underline"
+              >Lihat Semua <i class="fa-solid fa-arrow-right ml-1"></i
+            ></a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Artikel Gadget & Smartphone -->
+            <div
+              class="bg-white dark:bg-slate-950 rounded-lg overflow-hidden shadow-sm border dark:border-slate-800"
+            >
+              <div class="h-40 bg-gray-200 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=600"
+                  alt="Gadget"
+                  class="w-full h-full object-cover"
+                />
+                <span
+                  class="absolute top-2 right-2 bg-slate-900 text-white text-[9px] px-1.5 py-0.5 rounded font-bold"
+                  >SMARTPHONE</span
+                >
+              </div>
+              <div class="p-3.5 space-y-2">
+                <h4
+                  class="font-bold text-xs line-clamp-2 hover:text-brandMerah cursor-pointer"
+                >
+                  Bocoran Flagship Smartphone Lipat 2026, Dilengkapi Chipset
+                  Khusus Pemroses AI Lokal Tercepat
+                </h4>
+                <p class="text-[11px] text-gray-500 line-clamp-2">
+                  Mengurangi ketergantungan koneksi internet, pemrosesan data AI
+                  kini sepenuhnya berjalan langsung di saku Anda secara offline.
+                </p>
+              </div>
+            </div>
+
+            <!-- Artikel Otomotif -->
+            <div
+              class="bg-white dark:bg-slate-950 rounded-lg overflow-hidden shadow-sm border dark:border-slate-800"
+            >
+              <div class="h-40 bg-gray-200 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=600"
+                  alt="Otomotif"
+                  class="w-full h-full object-cover"
+                />
+                <span
+                  class="absolute top-2 right-2 bg-slate-900 text-white text-[9px] px-1.5 py-0.5 rounded font-bold"
+                  >OTOMOTIF</span
+                >
+              </div>
+              <div class="p-3.5 space-y-2">
+                <h4
+                  class="font-bold text-xs line-clamp-2 hover:text-brandMerah cursor-pointer"
+                >
+                  Pasar Kendaraan Listrik Nasional Melonjak Tajam Berkat Program
+                  Insentif Terintegrasi
+                </h4>
+                <p class="text-[11px] text-gray-500 line-clamp-2">
+                  Pabrikan otomotif lokal mulai kebanjiran pesanan mobil listrik
+                  ramah kantong untuk mobilitas harian perkotaan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Artikel Olahraga / E-Sports -->
+            <div
+              class="bg-white dark:bg-slate-950 rounded-lg overflow-hidden shadow-sm border dark:border-slate-800"
+            >
+              <div class="h-40 bg-gray-200 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=600"
+                  alt="Esports"
+                  class="w-full h-full object-cover"
+                />
+                <span
+                  class="absolute top-2 right-2 bg-slate-900 text-white text-[9px] px-1.5 py-0.5 rounded font-bold"
+                  >E-SPORT</span
+                >
+              </div>
+              <div class="p-3.5 space-y-2">
+                <h4
+                  class="font-bold text-xs line-clamp-2 hover:text-brandMerah cursor-pointer"
+                >
+                  Tim Nasional E-Sports Indonesia Berhasil Melaju ke Babak Grand
+                  Final Kejuaraan Dunia di Seoul
+                </h4>
+                <p class="text-[11px] text-gray-500 line-clamp-2">
+                  Performa gemilang tanpa kekalahan di babak kualifikasi membawa
+                  tim merah putih mendominasi peta turnamen internasional.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: GALERI VIDEO & MULTIMEDIA (Dinamis) -->
+        <section class="bg-slate-950 text-white p-6 rounded-lg">
+          <div
+            class="flex justify-between items-center border-b border-gray-800 pb-3 mb-4"
+          >
+            <h3
+              class="font-bold text-sm uppercase tracking-wider flex items-center"
+            >
+              <span class="bg-brandMerah w-2 h-4 mr-2 inline-block"></span>GNN
+              Video & Podcast Multimedia
+            </h3>
+            <span class="text-xs text-gray-400">5 Video Terbaru Hari Ini</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Main Video Thumbnail -->
+            <div
+              class="md:col-span-2 relative group overflow-hidden rounded-lg bg-black h-64"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&q=80&w=800"
+                alt="Video"
+                class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-all"
+              />
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div
+                  class="w-16 h-16 rounded-full bg-brandMerah bg-opacity-90 flex items-center justify-center text-white text-2xl group-hover:scale-110 transition-transform cursor-pointer"
+                >
+                  <i class="fa-solid fa-play ml-1"></i>
+                </div>
+              </div>
+              <div
+                class="absolute bottom-3 left-3 right-3 bg-black bg-opacity-50 p-2 rounded"
+              >
+                <span
+                  class="bg-red-600 text-[9px] px-1.5 py-0.5 rounded font-bold uppercase mr-1"
+                  >LIVE TV</span
+                >
+                <span class="text-xs font-semibold"
+                  >Siaran Langsung Debat Ekonomi Hijau & Masa Depan
+                  Perindustrian</span
+                >
+              </div>
+            </div>
+            <!-- Side Video Items -->
+            <div class="space-y-3 flex flex-col justify-between">
+              <div
+                class="flex gap-2 items-center bg-slate-900 p-2 rounded hover:bg-slate-800 cursor-pointer"
+              >
+                <div
+                  class="w-20 h-14 bg-gray-700 rounded overflow-hidden relative flex-shrink-0"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=200"
+                    class="object-cover w-full h-full"
+                  />
+                  <i
+                    class="fa-solid fa-play text-white absolute inset-0 m-auto text-xs w-4 h-4 text-center"
+                  ></i>
+                </div>
+                <p class="text-[11px] font-bold line-clamp-2">
+                  Podcast GNN: Membaca Arah Politik Indonesia Tahun Depan
+                </p>
+              </div>
+              <div
+                class="flex gap-2 items-center bg-slate-900 p-2 rounded hover:bg-slate-800 cursor-pointer"
+              >
+                <div
+                  class="w-20 h-14 bg-gray-700 rounded overflow-hidden relative flex-shrink-0"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=200"
+                    class="object-cover w-full h-full"
+                  />
+                  <i
+                    class="fa-solid fa-play text-white absolute inset-0 m-auto text-xs w-4 h-4 text-center"
+                  ></i>
+                </div>
+                <p class="text-[11px] font-bold line-clamp-2">
+                  GNN Tech: Hands-on Laptop AI dengan Prosesor Terbaru
+                </p>
+              </div>
+              <div
+                class="flex gap-2 items-center bg-slate-900 p-2 rounded hover:bg-slate-800 cursor-pointer"
+              >
+                <div
+                  class="w-20 h-14 bg-gray-700 rounded overflow-hidden relative flex-shrink-0"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&q=80&w=200"
+                    class="object-cover w-full h-full"
+                  />
+                  <i
+                    class="fa-solid fa-play text-white absolute inset-0 m-auto text-xs w-4 h-4 text-center"
+                  ></i>
+                </div>
+                <p class="text-[11px] font-bold line-clamp-2">
+                  Gaya Busana Ramah Lingkungan Dominasi Tren Fashion Pekan Ini
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- KOLOM 4: SIDEBAR KANAN (Iklan, Trending, widget Interaktif) -->
+      <div class="space-y-6">
+        <!-- IKLAN BANNER SIDEBAR -->
+        <div
+          class="bg-gray-200 dark:bg-slate-800 p-4 rounded-lg text-center border-2 border-dashed border-gray-300 dark:border-slate-700"
+        >
+          <span class="text-[10px] uppercase text-gray-400 block mb-2"
+            >Advertorial Space</span
+          >
+          <div
+            class="bg-gradient-to-br from-brandBiruMuda to-blue-900 text-white p-4 rounded text-xs space-y-2"
+          >
+            <p class="font-bold">KURSUS PEMOGRAMAN & AI UNTUK UMKM</p>
+            <p class="text-[10px] text-gray-200">
+              Dapatkan diskon subsidi pemerintah sebesar 50% bulan ini.
+            </p>
+            <button
+              class="bg-white text-slate-900 w-full py-1 rounded font-bold text-[11px]"
+            >
+              Daftar Sekarang
+            </button>
+          </div>
+        </div>
+
+        <!-- TRENDING HARI INI (Nomor Berurutan) -->
+        <div
+          class="bg-white dark:bg-slate-950 p-4 rounded-lg shadow-sm border dark:border-slate-800"
+        >
+          <h4
+            class="font-black text-xs uppercase tracking-wider mb-3 pb-2 border-b text-brandGelap dark:text-white flex items-center"
+          >
+            <i class="fa-solid fa-fire text-brandMerah mr-2"></i>Trending Hari
+            Ini
+          </h4>
+          <ol class="space-y-3.5 text-xs font-semibold">
+            <li class="flex gap-3 items-start">
+              <span class="text-lg font-black text-brandMerah">1</span>
+              <p
+                class="hover:text-brandBiruMuda cursor-pointer line-clamp-2 leading-snug"
+              >
+                Polisi Berhasil Tangkap Dalang di Balik Sindikat Phishing
+                Rekening Bank Berkedok Undangan Nikah
+              </p>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-lg font-black text-gray-400">2</span>
+              <p
+                class="hover:text-brandBiruMuda cursor-pointer line-clamp-2 leading-snug"
+              >
+                Harga Token Kripto Utilitas Meroket Pasca Integrasi ke Sistem
+                Pembayaran Ritel
+              </p>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-lg font-black text-gray-400">3</span>
+              <p
+                class="hover:text-brandBiruMuda cursor-pointer line-clamp-2 leading-snug"
+              >
+                Analisis Pasar Saham: Sektor Komoditas dan Tambang Menguat di
+                Tengah Sentimen Ekspor Baru
+              </p>
+            </li>
+            <li class="flex gap-3 items-start">
+              <span class="text-lg font-black text-gray-400">4</span>
+              <p
+                class="hover:text-brandBiruMuda cursor-pointer line-clamp-2 leading-snug"
+              >
+                Tips Kesehatan Mental Menghadapi Beban Pekerjaan di Era Transisi
+                Teknologi Digital
+              </p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- CHAT ASSISTANT AI INTERAKTIF (Bisa Dicoba saat Presentasi) -->
+        <div
+          class="bg-purple-50 dark:bg-slate-950 p-4 rounded-lg shadow-sm border-2 border-purple-200 dark:border-purple-900 space-y-3"
+        >
+          <div
+            class="flex items-center gap-2 text-purple-700 dark:text-purple-400"
+          >
+            <div
+              class="w-6 h-6 rounded-full bg-purple-600 flex items-center justify-center text-white text-[11px]"
+            >
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h4 class="font-black text-xs uppercase tracking-wider">
+              Garuda AI Assistant
+            </h4>
+          </div>
+          <p class="text-[11px] text-gray-600 dark:text-gray-400">
+            Ajukan pertanyaan seputar berita hari ini, asisten AI kami siap
+            merangkumnya secara instan!
+          </p>
+          <div class="space-y-2">
+            <div
+              id="ai-chat-response"
+              class="bg-white dark:bg-slate-900 p-2 rounded border dark:border-slate-800 text-[10px] text-gray-500 font-medium"
+            >
+              "Halo! Tanyakan apa saja mengenai rangkuman keamanan, hukum, saham
+              atau teknologi AI hari ini."
+            </div>
+            <div class="flex gap-1.5">
+              <input
+                type="text"
+                id="ai-chat-input"
+                placeholder="Tanya AI..."
+                class="w-full text-[11px] p-1.5 border rounded dark:bg-slate-800 dark:border-slate-700 focus:outline-none"
+              />
+              <button
+                onclick="sendAIChat()"
+                class="bg-purple-600 text-white px-2.5 rounded hover:bg-purple-700"
+              >
+                <i class="fa-solid fa-paper-plane text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFO KALENDER EKONOMI & KURS -->
+        <div
+          class="bg-white dark:bg-slate-950 p-4 rounded-lg shadow-sm border dark:border-slate-800 text-xs space-y-2"
+        >
+          <h4
+            class="font-black text-xs uppercase tracking-wider pb-2 border-b text-brandGelap dark:text-white"
+          >
+            <i class="fa-solid fa-calendar-days mr-2"></i>Kalender Ekonomi &
+            Kurs
+          </h4>
+          <div class="space-y-1 text-[11px] text-gray-600 dark:text-gray-400">
+            <p class="flex justify-between">
+              <span>Rapat RDG Bank Indonesia</span> <strong>Besok Pagi</strong>
+            </p>
+            <p class="flex justify-between">
+              <span>Rilis Neraca Perdagangan RI</span>
+              <strong>Pukul 11:00 WIB</strong>
+            </p>
+            <p class="flex justify-between">
+              <span>Kurs EUR/IDR</span> <strong>16,920</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-brandGelap text-white border-t-4 border-brandMerah pt-10 pb-6 px-4 mt-10"
+    >
+      <div
+        class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-xs"
+      >
+        <div class="space-y-3">
+          <h2 class="text-lg font-black tracking-tight flex items-center">
+            <span class="text-brandMerah">GARUDA</span>
+            <span class="text-brandBiruMuda ml-1">NEWS</span>
+            <span class="text-white ml-1">NETWORK</span>
+          </h2>
+          <p class="text-gray-400 leading-relaxed">
+            Portal berita masa depan dengan integrasi kecerdasan buatan,
+            tercepat menyajikan informasi dari seluruh pelosok tanah air hingga
+            panggung internasional.
+          </p>
+          <div class="flex gap-2">
+            <a
+              href="#"
+              class="w-7 h-7 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:bg-brandMerah"
+              ><i class="fa-brands fa-facebook-f"></i
+            ></a>
+            <a
+              href="#"
+              class="w-7 h-7 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:bg-brandMerah"
+              ><i class="fa-brands fa-twitter"></i
+            ></a>
+            <a
+              href="#"
+              class="w-7 h-7 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:bg-brandMerah"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a
+              href="#"
+              class="w-7 h-7 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 hover:bg-brandMerah"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h4
+            class="font-bold text-sm mb-3 border-b border-gray-800 pb-1.5 uppercase tracking-wider text-brandBiruMuda"
+          >
+            Sponsorship & Afiliasi
+          </h4>
+          <ul class="space-y-1.5 text-gray-400">
+            <li>
+              <a href="#" class="hover:underline"
+                >Affiliate Marketing Program</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:underline">Marketplace UMKM Lokal</a>
+            </li>
+            <li><a href="#" class="hover:underline">Event Organizer GNN</a></li>
+            <li><a href="#" class="hover:underline">Webinar Interaktif</a></li>
+            <li>
+              <a href="#" class="hover:underline">Pelatihan Jurnalistik AI</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4
+            class="font-bold text-sm mb-3 border-b border-gray-800 pb-1.5 uppercase tracking-wider text-brandBiruMuda"
+          >
+            Layanan & Iklan
+          </h4>
+          <ul class="space-y-1.5 text-gray-400">
+            <li>
+              <a href="#" class="hover:underline">Pasang Banner Berlangganan</a>
+            </li>
+            <li>
+              <a href="#" class="hover:underline">Press Release Berbayar</a>
+            </li>
+            <li>
+              <a href="#" class="hover:underline">Native Ads & Advertorial</a>
+            </li>
+            <li>
+              <a href="#" class="hover:underline">Video Ads Integration</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4
+            class="font-bold text-sm mb-3 border-b border-gray-800 pb-1.5 uppercase tracking-wider text-brandBiruMuda"
+          >
+            Informasi Kantor
+          </h4>
+          <p class="text-gray-400">
+            Menara Garuda News Network Lt. 12-15<br />Jl. Jenderal Sudirman Kav.
+            50, Jakarta Selatan, 12190
+          </p>
+          <p class="text-gray-400 mt-2">
+            Email: redaksi@garudanews.net<br />Tlp: (021) 555-8890
+          </p>
+        </div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto border-t border-gray-800 mt-8 pt-4 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-500 gap-2"
+      >
+        <span
+          >&copy; 2026 Garuda News Network (GNN). Semua Hak Cipta
+          Dilindungi.</span
+        >
+        <div class="flex gap-4">
+          <a href="#" class="hover:underline">Ketentuan Penggunaan</a>
+          <a href="#" class="hover:underline">Kebijakan Privasi</a>
+          <a href="#" class="hover:underline"
+            >Pedoman Pemberitaan Media Siber</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- MODAL STREET JOURNALIST (CITIZEN JOURNALISM - POIN & HONOR) -->
+    <div
+      id="street-journalist-modal"
+      class="hidden fixed inset-0 z-50 bg-black bg-opacity-70 flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white dark:bg-slate-900 rounded-lg max-w-lg w-full p-6 space-y-4 shadow-2xl relative border dark:border-slate-800"
+      >
+        <button
+          onclick="closeStreetJournalistModal()"
+          class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 dark:hover:text-white"
+        >
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <div class="flex items-center gap-2 text-brandMerah">
+          <i class="fa-solid fa-bullhorn text-xl"></i>
+          <h3
+            class="font-black text-sm uppercase tracking-wider text-slate-800 dark:text-white"
+          >
+            Formulir Kirim Berita Warga (Street Journalist)
+          </h3>
+        </div>
+        <p class="text-xs text-gray-500 leading-relaxed">
+          Kirimkan kejadian di sekitar Anda secara instan. Menjadi **Citizen
+          Journalist** GNN dan dapatkan poin serta honor tunai apabila berita
+          Anda lolos kurasi tim Editor!
+        </p>
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block mb-1 font-bold">Judul Kejadian</label>
+            <input
+              type="text"
+              placeholder="Contoh: Pohon tumbang di Jalan Sudirman..."
+              class="w-full p-2 border rounded dark:bg-slate-800 dark:border-slate-700"
+            />
+          </div>
+          <div>
+            <label class="block mb-1 font-bold">Lokasi Kejadian</label>
+            <input
+              type="text"
+              placeholder="Masukkan nama jalan/kecamatan/kota..."
+              class="w-full p-2 border rounded dark:bg-slate-800 dark:border-slate-700"
+            />
+          </div>
+          <div>
+            <label class="block mb-1 font-bold">Uraian Ringkas Kejadian</label>
+            <textarea
+              rows="3"
+              placeholder="Gambarkan situasi secara lengkap..."
+              class="w-full p-2 border rounded dark:bg-slate-800 dark:border-slate-700"
+            ></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              class="bg-gray-100 dark:bg-slate-800 p-2 rounded hover:bg-gray-200 text-center"
+            >
+              <i class="fa-solid fa-camera mr-1"></i> Foto Kejadian
+            </button>
+            <button
+              class="bg-gray-100 dark:bg-slate-800 p-2 rounded hover:bg-gray-200 text-center"
+            >
+              <i class="fa-solid fa-video mr-1"></i> Video Kejadian
+            </button>
+          </div>
+          <div
+            class="bg-yellow-50 dark:bg-yellow-950 p-2.5 rounded border border-yellow-200 dark:border-yellow-900 text-[10px] text-yellow-800 dark:text-yellow-200"
+          >
+            💡 <strong>Sistem Insentif Poin:</strong> Berita terbit = 500 Poin
+            (Setara Rp50.000, dapat ditarik via E-Wallet).
+          </div>
+          <button
+            onclick="submitStreetJournalist()"
+            class="w-full bg-brandMerah text-white py-2 rounded font-bold hover:bg-opacity-90"
+          >
+            Kirim Berita Warga
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- JAVASCRIPT UNTUK INTERAKSI DEMO PRESENTASI -->
+    <script>
+      // Fitur Dark Mode
+      function toggleDarkMode() {
+        const html = document.documentElement;
+        const icon = document.getElementById("theme-icon");
+        if (html.classList.contains("dark")) {
+          html.classList.remove("dark");
+          icon.className = "fa-solid fa-moon";
+        } else {
+          html.classList.add("dark");
+          icon.className = "fa-solid fa-sun";
+        }
+      }
+
+      // Pergantian Peran Pengguna untuk Keperluan Presentasi
+      function switchRole(role) {
+        const roles = ["pengunjung", "wartawan", "editor", "admin"];
+
+        // Atur visibilitas panel dashboard
+        roles.forEach((r) => {
+          const el = document.getElementById(`panel-${r}`);
+          const btn = document.getElementById(`btn-${r}`);
+          if (r === role) {
+            el.classList.remove("hidden");
+            btn.classList.add(
+              "bg-white",
+              "dark:bg-slate-700",
+              "shadow-sm",
+              "text-gray-900",
+              "dark:text-white",
+            );
+            btn.classList.remove("text-gray-500");
+          } else {
+            el.classList.add("hidden");
+            btn.classList.remove(
+              "bg-white",
+              "dark:bg-slate-700",
+              "shadow-sm",
+              "text-gray-900",
+              "dark:text-white",
+            );
+            btn.classList.add("text-gray-500");
+          }
+        });
+      }
+
+      // Simulasi Aksi Layanan AI
+      function runAIService(serviceName) {
+        const logEl = document.getElementById("ai-log");
+        logEl.innerHTML = `<span class="text-yellow-500"><i class="fa-solid fa-spinner animate-spin"></i> Memproses ${serviceName} dengan GNN Core AI...</span>`;
+
+        setTimeout(() => {
+          if (serviceName === "Ringkasan Berita") {
+            logEl.innerHTML = `<span class="text-green-500 font-bold">[BERHASIL] AI Ringkasan:</span> "Menhan integrasikan pendeteksi ancaman AI di pos siber perbatasan RI untuk menepis disinformasi asing secara otomatis."`;
+          } else if (serviceName === "Voice News Maker") {
+            logEl.innerHTML = `<span class="text-green-500 font-bold">[BERHASIL] AI Voice:</span> Audio file (MP3) berhasil diproduksi dengan model suara "GNN-Bahasa-Indonesia-Male v2.1"`;
+          } else {
+            logEl.innerHTML = `<span class="text-green-500 font-bold">[BERHASIL] AI:</span> Eksekusi modul ${serviceName} selesai dioptimalkan untuk SEO tingkat 98%.`;
+          }
+        }, 1200);
+      }
+
+      // Simulasi Fact-Check Editor
+      function aiFactCheck() {
+        alert(
+          "Memulai GNN AI Fact Checker... \n\nHasil Analisis: \n- Tingkat Akurasi Sumber: 98% \n- Indeks Potensi Hoaks: 2% (Sangat Rendah) \n- Verifikasi Lokasi & Waktu: Cocok.",
+        );
+      }
+
+      // Sempurnakan Draf Wartawan menggunakan AI
+      function simulasiDraftAI() {
+        alert(
+          "GNN AI Copilot diaktifkan! \n\nDraf berita Anda telah diperiksa struktur kalimat, koreksi typo (PUEBI/KBBI), serta ditambahkan optimasi Keyword SEO secara instan.",
+        );
+      }
+
+      // Demo Interaksi AI Chat Assistant
+      function sendAIChat() {
+        const input = document.getElementById("ai-chat-input");
+        const res = document.getElementById("ai-chat-response");
+
+        if (!input.value.trim()) return;
+
+        res.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-1"></i> Mengetik jawaban...`;
+
+        setTimeout(() => {
+          const text = input.value.toLowerCase();
+          if (text.includes("saham") || text.includes("crypto")) {
+            res.innerHTML = `<strong>Garuda AI:</strong> Pasar sedang mengalami tren konsolidasi menjelang rapat BI. Saham sektor perbankan dan aset BTC mengalami koreksi minor namun aman jangka menengah.`;
+          } else if (text.includes("keamanan") || text.includes("hukum")) {
+            res.innerHTML = `<strong>Garuda AI:</strong> Fokus keamanan nasional hari ini tertuju pada pengetatan jalur siber territorial di perbatasan dan hasil tangkapan kasus peredaran narkoba di laut Malaka.`;
+          } else {
+            res.innerHTML = `<strong>Garuda AI:</strong> Menarik! Berita terpopuler hari ini mengenai adopsi sistem AI lokal untuk kemudahan operasional UMKM Indonesia. Ada hal lain yang ingin diringkas?`;
+          }
+          input.value = "";
+        }, 1000);
+      }
+
+      // Fungsi Modal Street Journalist
+      function openStreetJournalistModal() {
+        document
+          .getElementById("street-journalist-modal")
+          .classList.remove("hidden");
+      }
+      function closeStreetJournalistModal() {
+        document
+          .getElementById("street-journalist-modal")
+          .classList.add("hidden");
+      }
+      function submitStreetJournalist() {
+        alert(
+          "Terima kasih Citizen! \n\nLaporan Berita Warga Anda telah masuk ke pusat antrean kurasi Editor Garuda News Network. Notifikasi status penerbitan & pencairan poin akan dikirim via sistem.",
+        );
+        closeStreetJournalistModal();
+      }
+    </script>
+  </body>
+</html>
